@@ -1,0 +1,9 @@
+*.xlsx
+*.xls
+*.csv
+*.zip
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

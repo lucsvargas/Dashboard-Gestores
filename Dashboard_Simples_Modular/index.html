@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Equipe Marina | Domínio por Quizzes &amp; Certificações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="9" fill="#0066CC"/>
+        <path d="M11 9H19.5C22.8 9 25 10.9 25 13.8C25 15.7 23.9 17.1 22.2 17.7C24.3 18.3 25.8 20 25.8 22.3C25.8 25.5 23.3 27.5 19.6 27.5H11V9ZM15.2 16.2H18.9C20.3 16.2 21.1 15.4 21.1 14.2C21.1 13 20.3 12.3 18.9 12.3H15.2V16.2ZM15.2 24.2H19.3C20.9 24.2 21.8 23.4 21.8 22C21.8 20.6 20.8 19.8 19.2 19.8H15.2V24.2Z" fill="white"/>
+      </svg>
+      <div class="brand-title">
+        <strong>Painel de Domínio Técnico &amp; Skills — Equipe Marina</strong>
+        <span>Critério Estrito: Domínio validado somente por Quizzes Positivos (&ge;70%) e Certificações</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnOpenUpload" type="button" class="btn btn-primary">Atualizar Planilhas</button>
+      <button id="btnExport" type="button" class="btn btn-ghost">Exportar Excel (CSV)</button>
+      <button id="btnPrint" type="button" class="btn btn-ghost">Imprimir / PDF</button>
+      <button id="btnTheme" type="button" class="btn btn-ghost">Tema Claro / Escuro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="rule-banner">
+      <strong>Regra de Domínio Ativa:</strong> O domínio de cada assunto e o Score de Aderência são calculados <strong>exclusivamente pelos resultados positivos nos Quizzes (&ge;70%) e aprovação nas Certificações Oficiais</strong>. Cursos apenas assistidos (sem prova) aparecem como <em>Só Aulas</em> e não contam como domínio.
+    </div>
+
+    <!-- 4 CARTÕES DE RESUMO -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-card-label">
+          <span>Score Médio (Quiz + Certif.)</span>
+          <span class="pill pill-amber mono">Meta 70%</span>
+        </div>
+        <div id="kpiScoreVal" class="kpi-card-value mono">--%</div>
+        <div class="progress-track"><div id="kpiScoreBar" class="progress-fill fill-blue" style="width:0%"></div></div>
+        <div id="kpiScoreSub" class="kpi-card-sub">60% Quizzes Positivos + 40% Certificações</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card-label">
+          <span>Quizzes Positivos &amp; Certif.</span>
+          <span class="pill pill-green mono">Provas</span>
+        </div>
+        <div id="kpiQuizVal" class="kpi-card-value mono">--%</div>
+        <div class="progress-track"><div id="kpiQuizBar" class="progress-fill fill-green" style="width:0%"></div></div>
+        <div id="kpiQuizSub" class="kpi-card-sub">Colaboradoras certificadas</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card-label">
+          <span>Obrigatórios Concluídos</span>
+          <span class="pill pill-neutral mono">13 / pessoa</span>
+        </div>
+        <div id="kpiMandVal" class="kpi-card-value mono">0 / 130</div>
+        <div class="progress-track"><div id="kpiMandBar" class="progress-fill fill-green" style="width:0%"></div></div>
+        <div id="kpiMandSub" class="kpi-card-sub">Obrigatórios faltantes na equipe</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card-label">
+          <span>Bus Factor &amp; Sem Prova</span>
+          <span class="pill pill-amber">Risco</span>
+        </div>
+        <div id="kpiBusVal" class="kpi-card-value mono" style="color:var(--amber);font-size:1.55rem;">0</div>
+        <div id="kpiBusSub" class="kpi-card-sub">Assuntos sem especialista certificada</div>
+      </article>
+    </section>
+
+    <!-- SEÇÃO 1: QUADRO 9-BOX + LOSANGO (META 70%) -->
+    <section class="card-section">
+      <div class="section-header">
+        <div>
+          <h2>1. Quadro 9-Box &amp; Losango de Validação (Meta 70%)</h2>
+          <p>Posição baseada exclusivamente em <strong>Quizzes Positivos (%)</strong> vs. <strong>Score de Domínio (Quizzes + Certificações)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="top-visual-grid">
+        <div>
+          <div class="ninebox-wrapper">
+            <div class="axis-y-title">Score de Domínio (60% Quizzes + 40% Certificações)</div>
+            <div id="nineBoxGrid" class="ninebox-grid"></div>
+          </div>
+          <div class="axis-x-labels mono">
+            <span>Abaixo de 45%</span>
+            <span>45% a 69%</span>
+            <span style="color:var(--green);">Meta Atingida (&ge;70%)</span>
+          </div>
+          <div class="axis-x-title">Resultados Positivos nos Quizzes (%)</div>
+        </div>
+
+        <div class="right-summary-col">
+          <div class="diamond-card">
+            <div class="diamond-card-top">
+              <strong>Gráfico em Losango (Meta 70%)</strong>
+              <select id="losangoSelect" class="clean-select no-print" style="height:32px;font-size:0.77rem;"></select>
+            </div>
+            <svg id="losangoSvg" viewBox="0 0 350 238" class="diamond-svg"></svg>
+            <div class="diamond-legend">
+              <span style="color:#f59e0b;">--- <strong>Meta 70%</strong></span>
+              <span style="color:var(--blue);">● <strong>Média Equipe</strong></span>
+              <span id="losangoEmpLegend" class="hidden"></span>
+            </div>
+          </div>
+
+          <div id="busFactorAlertBox" class="busfactor-callout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: MAPA DE SKILLS (VALIDADO SOMENTE POR QUIZ & CERTIFICAÇÃO) -->
+    <section class="card-section">
+      <div class="section-header">
+        <div>
+          <h2>2. Mapa de Skills — Domínio Validado por Quiz (&ge;70%) &amp; Certificações</h2>
+          <p>Legenda simples: <span class="pill pill-green">✓ Certif. / ✓ Q:&ge;70%</span> Domina • <span class="pill pill-amber">★ Única</span> Bus Factor 1 • <span class="pill pill-red">Prova Pend. / Quiz &lt;70%</span> Reprovado/Pendente • <span class="pill pill-neutral">Só Aulas</span> Assistiu vídeo sem prova.</p>
+        </div>
+
+        <div class="toolbar-row no-print">
+          <div id="skillTabs" class="filter-tabs">
+            <button type="button" class="ftab active" data-sfilter="ALL">Todos</button>
+            <button type="button" class="ftab" data-sfilter="SAFE">✓ Validadas (2+)</button>
+            <button type="button" class="ftab" data-sfilter="BUS1">★ Só 1 Pessoa</button>
+            <button type="button" class="ftab" data-sfilter="GAP0">0 Validadas p/ Prova</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-box no-print">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="skillSearch" type="search" placeholder="Pesquisar assunto ou certificação (ex: Contábil, Folha, eSocial, Compras, Segurança, LGPD, Ética)..." />
+      </div>
+
+      <div class="table-scroll">
+        <table class="clean-matrix">
+          <thead id="skillsHead"></thead>
+          <tbody id="skillsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: COLABORADORAS, DOMÍNIO VALIDADO, OBRIGATÓRIOS & GAPS -->
+    <section class="card-section">
+      <div class="section-header">
+        <div>
+          <h2>3. Resumo por Colaboradora — Score (Quiz + Certif.), Obrigatórios &amp; Gaps</h2>
+          <p>Clique em qualquer colaboradora para abrir sua ficha com os quizzes aprovados, certificações, treinamentos feitos e obrigatórios faltantes.</p>
+        </div>
+
+        <div class="search-box no-print" style="max-width:300px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="personSearch" type="search" placeholder="Buscar colaboradora ou assunto..." />
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="people-table">
+          <thead>
+            <tr>
+              <th>Colaboradora</th>
+              <th>Score (Quiz + Certif.)</th>
+              <th>Domínio Validado (Provas)</th>
+              <th>Obrigatórios (13) &amp; Feitos</th>
+              <th>Gaps de Prova / Certificação</th>
+            </tr>
+          </thead>
+          <tbody id="peopleBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FICHA INDIVIDUAL LATERAL -->
+  <div id="drawerOverlay" class="overlay hidden no-print"></div>
+  <aside id="personDrawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <header class="drawer-head">
+      <div class="person-cell">
+        <div id="drAvatar" class="avatar mono">JB</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <strong id="drName" style="font-size:0.96rem;">Nome</strong>
+            <span id="drScoreBadge" class="pill mono">0%</span>
+          </div>
+          <span id="drSub">e-mail</span>
+        </div>
+      </div>
+      <button id="btnCloseDrawer" type="button" class="btn btn-ghost" style="height:32px;padding:0 0.7rem;">Fechar ✕</button>
+    </header>
+
+    <div class="drawer-body">
+      <div id="drBusAlert" class="busfactor-callout hidden"></div>
+
+      <div>
+        <h4 style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">SCORE DE DOMÍNIO = 60% QUIZZES POSITIVOS + 40% CERTIFICAÇÕES</h4>
+        <div id="drPillars" class="score-pillars-grid"></div>
+      </div>
+
+      <div class="drawer-block">
+        <h4><span>✓ Assuntos Dominados (Validados por Quiz &ge;70% ou Certificação)</span></h4>
+        <div id="drValidatedSkillsList" class="simple-course-list"></div>
+      </div>
+
+      <div class="drawer-block">
+        <h4>
+          <span>Treinamentos Concluídos (Diferenciando Provas vs. Só Aulas)</span>
+          <span id="drDoneCount" class="pill pill-green mono">0</span>
+        </h4>
+        <div id="drDoneList" class="simple-course-list"></div>
+      </div>
+
+      <div class="drawer-block">
+        <h4>
+          <span>⚠ Treinamentos Obrigatórios Faltantes</span>
+          <span id="drMandMissCount" class="pill pill-red mono">0</span>
+        </h4>
+        <div id="drMandMissList" class="simple-course-list"></div>
+      </div>
+
+      <div id="drOtherGapsBlock" class="drawer-block">
+        <h4><span>Provas de Certificação &amp; Cursos Técnicos em Aberto</span></h4>
+        <div id="drOtherGapsList" class="simple-course-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL DE UPLOAD -->
+  <div id="uploadModal" class="overlay modal-wrap hidden no-print">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Atualizar Planilhas da Revvo / Premia (.xlsx ou .zip)</strong>
+        <button id="btnCloseUpload" type="button" class="btn btn-ghost" style="height:30px;padding:0 0.65rem;">✕</button>
+      </div>
+      <div class="upload-slots">
+        <div id="slotCat" class="u-slot">
+          <strong>1. Catálogo de Cursos &amp; Certificações</strong>
+          <span>Envie <code>Verticais_Sem_Duplicatas.zip</code> ou arquivos <code>.xlsx</code></span>
+          <input id="inCatalog" type="file" accept=".zip,.xlsx" multiple hidden />
+        </div>
+        <div id="slotProg" class="u-slot">
+          <strong>2. Progresso &amp; Resultados de Quizzes</strong>
+          <span>Envie <code>Progresso_Colaboradores.xlsx</code> (aceita também coluna <em>Nota Quiz</em>)</span>
+          <input id="inProgress" type="file" accept=".xlsx" hidden />
+        </div>
+      </div>
+      <div id="uploadMsg" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/importer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
